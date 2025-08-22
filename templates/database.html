@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Plant Epigenetic Engineering Paper Database</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <meta http-equiv="Permissions-Policy" content="clipboard-write=(self 'none')">
+</head>
+<body>
+    <div class="container">
+        <h1>Plant Epigenetic Engineering Paper Database</h1>
+        
+        <!-- Edit Modal -->
+        <div id="editModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Edit Paper</h2>
+                <form id="editForm">
+                    <input type="hidden" id="editPaperId">
+                    <label for="editTitle">Title</label>
+                    <input type="text" id="editTitle" required>
+                    
+                    <label for="editDoi">DOI</label>
+                    <input type="text" id="editDoi" required>
+                    
+                    <label for="editAuthors">Authors</label>
+                    <input type="text" id="editAuthors">
+                    
+                    <label for="editPublicationDate">Publication Date</label>
+                    <input type="date" id="editPublicationDate">
+                    
+                    <label for="editPlantSpecies">Plant Species</label>
+                    <input type="text" id="editPlantSpecies">
+                    
+                    <label for="editGeneTarget">Gene Target(s)</label>
+                    <input type="text" id="editGeneTarget" placeholder="Comma separated list">
+                    
+                    <label>Constructs</label>
+                    <div id="constructsContainer"></div>
+                    <button type="button" id="addConstructBtn" class="add-construct-btn">
+                        + Add Another Construct
+                    </button>
+                    
+                    <label>Epigenetic Marks</label>
+                    <div class="mark-checkboxes">
+                        <label><input type="checkbox" name="editEpigeneticMarks" value="H3K27me3"> H3K27me3</label>
+                        <label><input type="checkbox" name="editEpigeneticMarks" value="H3K4me3"> H3K4me3</label>
+                        <label><input type="checkbox" name="editEpigeneticMarks" value="DNA methylation"> DNA methylation</label>
+                        <label><input type="checkbox" name="editEpigeneticMarks" value="H3K9me2"> H3K9me2</label>
+                        <label><input type="checkbox" name="editEpigeneticMarks" value="H3K36me3"> H3K36me3</label>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" id="cancelEditBtn">Cancel</button>
+                        <button type="submit">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div class="table-container">
+            <table id="papersTable">
+                <thead>
+                    <tr>
+                        <th>DOI</th>
+                        <th>Title</th>
+                        <th>Authors</th>
+                        <th>Year</th>
+                        <th>Plant</th>
+                        <th>Epigenetic Marks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Will be populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tbody = document.querySelector('#papersTable tbody');
+            
+            papers.forEach(paper => {
+                const row = document.createElement('tr');
+                const marksHTML = paper.marks.map(mark => 
+                    `<span class="mark-badge" style="background-color: ${getColorForMark(mark)}">${mark}</span>`
+                ).join(' ');
+                
+                row.innerHTML = `
+                    <td><a href="https://doi.org/${paper.doi}" target="_blank">${paper.doi}</a></td>
+                    <td>${paper.title}</td>
+                    <td>${paper.authors}</td>
+                    <td>${new Date(paper.date).getFullYear()}</td>
+                    <td>${paper.plant}</td>
+                    <td>${marksHTML}</td>
+                `;
+                tbody.appendChild(row);
+            });
+            
+            function getColorForMark(mark) {
+                const colors = {
+                    'H3K27me3': '#4285F4',
+                    'H3K4me3': '#0F9D58',
+                    'DNA methylation': '#DB4437',
+                    'H3K9me2': '#F4B400',
+                    'H3K36me3': '#9E69AF'
+                };
+                return colors[mark] || '#5F6368';
+            }
+        });
+    </script>
+</body>
+</html>

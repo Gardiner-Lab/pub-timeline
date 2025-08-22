@@ -1,0 +1,4 @@
+# Add one DOI per line (supports raw DOIs or URLs)
+10.1234/example1
+https://doi.org/10.1234/example2
+10.5678/example3

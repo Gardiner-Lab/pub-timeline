@@ -1,0 +1,28 @@
+.timeline-item {
+    border-left: 2px solid #ccc;
+    padding-left: 20px;
+    margin: 10px 0;
+    position: relative;
+}
+
+.timeline-year {
+    font-weight: bold;
+    font-size: 1.2em;
+    position: absolute;
+    left: -50px;
+    top: 0;
+}
+
+.timeline-title {
+    font-size: 1em;
+    margin: 5px 0;
+}
+
+.timeline-doi {
+    font-size: 0.9em;
+    color: #007bff;
+}
+
+.timeline-item:hover {
+    background-color: #f9f9f9;
+}

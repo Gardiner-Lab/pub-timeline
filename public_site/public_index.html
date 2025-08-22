@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Plant Epigenetic Engineering Paper Database</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="papers_data.js"></script>
+    <script src="public_app.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Plant Epigenetic Engineering Paper Database</h1>
+        
+        <div class="table-container">
+            <button id="exportCsvBtn">Export Table as CSV</button>
+            <table id="papersTable">
+                <thead>
+                    <tr>
+                        <th style="width: 120px;">DOI</th>
+                        <th style="min-width: 250px;">Title</th>
+                        <th style="width: 80px;">Year</th>
+                        <th style="width: 120px;">Plant</th>
+                        <th style="min-width: 200px;">Gene Target</th>
+                        <th style="min-width: 200px;">Constructs</th>
+                        <th style="min-width: 150px;">Epigenetic Marks</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <div class="timeline-preview">
+            <div id="miniTimelineContainer">
+                <svg id="miniTimelineSVG" style="width: 100%; height: 400;"></svg>
+            </div>
+            <div class="legend-container">
+                <div id="legendContainer"></div>
+            </div>
+        </div>
+        <button id="exportSvgBtn" style="margin-top: 10px;">Export Mini Timeline as SVG</button>
+    </div>
+</body>
+</html>

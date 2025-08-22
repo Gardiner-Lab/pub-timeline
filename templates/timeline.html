@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Epigenetic Papers Timeline</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <meta http-equiv="Permissions-Policy" content="clipboard-write=(self 'none')">
+</head>
+<body>
+    <div class="container">
+        <h1>Epigenetic Papers Timeline</h1>
+        <div id="timelineContainer">
+            <div class="timeline-header">
+                <button id="exportBtn" class="export-btn">Export as SVG</button>
+            </div>
+            <svg id="timelineSVG" width="100%" height="600"></svg>
+        </div>
+    </div>
+
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="{{ url_for('static', filename='js/timeline.js') }}"></script>
+</body>
+</html>
